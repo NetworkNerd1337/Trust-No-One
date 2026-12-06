@@ -5,7 +5,7 @@ misbehaves.
 
 ## Keycloak will not come up
 
-Keycloak is slow — a minute or more on a cold start.
+Keycloak is slow, a minute or more on a cold start.
 Poll, do not guess:
 
 ```bash
@@ -22,7 +22,7 @@ unhealthy; `docker compose logs keycloak` shows why.
 The API waits for Keycloak to be healthy and for
 `vault-init` to finish before it starts. If either is
 stuck, the API waits with them. Check
-`docker compose logs api` — a startup failure there is
+`docker compose logs api`, a startup failure there is
 usually Vault: the API raises if Vault has no database
 secret at `secret/data/gatehouse/db`.
 
@@ -43,7 +43,7 @@ login the portal started. Codes are single-use, and Lab
 
 ## `/me` returns 401 after a fresh login
 
-Check the token has not expired — access tokens live 300
+Check the token has not expired, access tokens live 300
 seconds. Check the issuer: the API expects
 `http://127.0.0.1:8080/realms/gatehouse` when it runs in
 Docker, and `http://keycloak:8080/realms/gatehouse` when
@@ -61,21 +61,21 @@ this.
 
 Vault runs in dev mode: it forgets everything on restart.
 The seed script re-creates the demo secrets on every
-start — check `docker compose logs vault-init`.
+start, check `docker compose logs vault-init`.
 
 ## A verify script fails on clean code
 
 Run it from the repo root, with the virtualenv Python:
 `.venv/bin/python labs/01-first-login/verify.py`. The
 verify scripts run against the in-memory stand-ins, so
-they do not need Docker — but they do need the installed
+they do not need Docker, but they do need the installed
 dependencies.
 
 ## I broke something I cannot fix
 
 Run the lab's `fix_it.py`, or reset the whole portal:
 `python labs/reset-all.py`. To wipe the live stack
-completely: `docker compose down` — Keycloak's data and
+completely: `docker compose down`, Keycloak's data and
 Vault's memory are gone, and the next start is fresh
 from the realm import and the seed script.
 

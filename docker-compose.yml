@@ -1,16 +1,16 @@
-# Trust No One — one Docker Compose stack for the whole series.
+# Trust No One, one Docker Compose stack for the whole series.
 #
 # Keycloak (the identity provider) plus Vault (the secrets
 # store) plus Gatehouse (the staff portal). Every port is
 # published on 127.0.0.1 only. Nothing in this stack is
 # reachable from the rest of the network.
 #
-# Keycloak is slow to start — a minute or more — so its
+# Keycloak is slow to start, a minute or more, so its
 # healthcheck polls the readiness endpoint with a long
 # start period, and the API waits for Keycloak before it
 # starts. Vault runs in dev mode: it starts fast, is
 # already initialized and unsealed, and forgets everything
-# on restart. Dev mode is for learning only — the seed
+# on restart. Dev mode is for learning only, the seed
 # script below re-creates the demo secrets on every start.
 #
 # Demo credentials, everywhere in this file: the Keycloak

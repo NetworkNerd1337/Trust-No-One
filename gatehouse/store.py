@@ -2,11 +2,11 @@
 """The portal's data: who works here, and what is announced.
 
 Gatehouse is a staff portal, so the thing it protects is an
-employee directory and an announcements board — small,
+employee directory and an announcements board, small,
 boring, and exactly the kind of internal data that gets
 leaked when auth is sloppy. The data lives in
 data/seed.json; the store is just a read of it. The labs
-never break the store — they break the auth in front of it.
+never break the store, they break the auth in front of it.
 """
 
 import json

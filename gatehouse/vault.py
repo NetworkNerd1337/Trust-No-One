@@ -3,15 +3,15 @@
 
 The real path is Vault's HTTP API through `hvac`: the app
 logs in with its AppRole identity (a role id plus a secret
-id — a machine's username and password), gets a token bound
+id, a machine's username and password), gets a token bound
 to a policy, and reads the secrets that policy allows.
 `RealVault` is that client, and it re-logs in once if Vault
-answers 403 — a token can die under you, and the honest
+answers 403, a token can die under you, and the honest
 response is to log in again, not to crash.
 
-The stand-in is `FakeVault`. It implements the same shape —
+The stand-in is `FakeVault`. It implements the same shape,
 KV version 2 secrets, AppRole login, policy-checked reads
-and writes, token expiry, revocation — so the API code, the
+and writes, token expiry, revocation, so the API code, the
 lab verify scripts, and the test suite can run without
 Vault. A lab that needs the live stack says so in its
 README; everything else runs against the fake.
@@ -30,7 +30,7 @@ others:
   keeps history. Reading always returns the latest version.
 
 The fake is a teaching model, not a secrets store. It does
-not do dynamic secrets, transit encryption, or unsealing —
+not do dynamic secrets, transit encryption, or unsealing,
 the live Vault does, and Lab 04's README points at the
 pieces the fake leaves out.
 """
@@ -104,7 +104,7 @@ class FakeVault:
     def login_approle(self, role_id: str, secret_id: str) -> str:
         """Trade a role id and a secret id for a token. A
         machine's login: no username, no password, just two
-        halves of one credential — and the role id alone is
+        halves of one credential, and the role id alone is
         useless without the secret id."""
         role = self._approles.get(role_id)
         if role is None:
@@ -114,7 +114,7 @@ class FakeVault:
         return self._new_token(role["policies"], ttl=role["ttl"])
 
     def login_root(self, token: str) -> str:
-        """The root token is already a token — this just
+        """The root token is already a token, this just
         proves it is valid."""
         self._check_token(token)
         return token
@@ -138,7 +138,7 @@ class FakeVault:
         """Read a KV v2 secret. Returns the data, or None
         when the path does not exist. A token without the
         policy for the path gets an error, not an empty
-        answer — Vault does not tell you whether a secret
+        answer, Vault does not tell you whether a secret
         you cannot see exists."""
         if not self._allowed(token, path):
             raise VaultError(f"permission denied: no policy for {path}")
@@ -165,7 +165,7 @@ class RealVault:
 
     The app never holds the root token. It logs in with its
     AppRole identity and gets a token bound to the
-    gatehouse-api policy — read-only on the gatehouse
+    gatehouse-api policy, read-only on the gatehouse
     secrets, nothing else. If a read is refused, the token
     may have expired: log in once more and retry, and only
     then fail.
@@ -190,7 +190,7 @@ class RealVault:
     def _wait_for_vault(self, max_wait_seconds: int) -> None:
         """Poll the health endpoint until Vault answers. Dev
         mode starts fast, but the check costs nothing and
-        the error it prevents — a race at startup — is the
+        the error it prevents, a race at startup, is the
         kind that wastes an hour."""
         import requests
 

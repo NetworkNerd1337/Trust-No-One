@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Break the portal the way Lab 04 describes: the app stops
 reading the database password from Vault and uses a
-hardcoded one instead — so rotating the secret in Vault
+hardcoded one instead, so rotating the secret in Vault
 changes nothing.
 
 Run from the repo root:

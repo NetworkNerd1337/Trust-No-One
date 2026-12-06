@@ -20,9 +20,9 @@ flowchart LR
 
 | Service | Image | Port | Notes |
 | --- | --- | --- | --- |
-| `keycloak` | `quay.io/keycloak/keycloak:26.8.2` | 8080 | Slow to start — poll the readiness endpoint, never guess. Imports the realm from `keycloak/realm-export.json` on first start. |
+| `keycloak` | `quay.io/keycloak/keycloak:26.8.2` | 8080 | Slow to start, poll the readiness endpoint, never guess. Imports the realm from `keycloak/realm-export.json` on first start. |
 | `vault` | `hashicorp/vault:2.2.2` | 8200 | Dev mode: already initialized and unsealed, forgets everything on restart. |
-| `vault-init` | `hashicorp/vault:2.2.2` | — | Waits for Vault, writes the policy, enables AppRole, seeds the demo secrets, then exits. |
+| `vault-init` | `hashicorp/vault:2.2.2` | none | Waits for Vault, writes the policy, enables AppRole, seeds the demo secrets, then exits. |
 | `api` | built from `services/Dockerfile` | 8000 | Waits for Keycloak healthy and `vault-init` finished before starting. |
 
 ## The realm
@@ -30,12 +30,12 @@ flowchart LR
 The realm is `gatehouse`, imported from
 `keycloak/realm-export.json`:
 
-- **Users:** alice, bob, carol — all demo passwords, all
+- **Users:** alice, bob, carol: all demo passwords, all
   in the `employee` role. Bob also has `gatehouse-admin`.
 - **Clients:** `gatehouse-web` (public, browser flow) and
   `gatehouse-service` (confidential, client credentials,
   scope `sync`).
-- **Token lifespan:** access tokens live 300 seconds —
+- **Token lifespan:** access tokens live 300 seconds,
   short on purpose, so expiry is observable.
 - **Mappers:** the access token carries `realm_access`
   roles and `azp`; the ID token carries the username.
@@ -56,7 +56,7 @@ API can log in without a human.
 
 The portal's directory is seeded from `data/seed.json`:
 six employees and three announcements. It is read at
-startup and held in memory — this is a lab, not a
+startup and held in memory; this is a lab, not a
 database.
 
 Next: [Troubleshooting](Troubleshooting)

@@ -3,7 +3,7 @@
 
 `GET /` is public. Everything else needs a token, and the
 admin pages need the admin role. The API verifies every
-token it is handed — signature, issuer, expiry — and
+token it is handed, signature, issuer, expiry, and
 checks its own revocation list on top, because Keycloak
 cannot revoke an access token once it is issued (Lab 06).
 
@@ -23,7 +23,7 @@ against the stand-ins without a live Keycloak or Vault.
 The `/admin/*` endpoints are lab simulation switches in
 one sense only: they are the admin pages the labs protect.
 `/admin/secrets` shows the database password the app read
-from Vault — the proof Lab 04 asks for.
+from Vault, the proof Lab 04 asks for.
 """
 
 import os
@@ -120,7 +120,7 @@ def create_app(idp=None, vault=None, directory: Directory | None = None) -> Fast
     def _require_auth(request: Request) -> dict:
         """Verify the Bearer token, or refuse the request.
 
-        Checks the signature, the issuer, and the expiry —
+        Checks the signature, the issuer, and the expiry,
         and the API's own revocation list on top, because an
         access token cannot be un-issued (Lab 06).
         """
@@ -215,8 +215,8 @@ def create_app(idp=None, vault=None, directory: Directory | None = None) -> Fast
     async def token_endpoint(request: Request) -> JSONResponse:
         """The token endpoint, proxied to the IdP: password,
         refresh, and client-credentials grants. A real
-        deployment would not proxy the password grant — the
-        browser flow in Lab 01 is the right way — but a lab
+        deployment would not proxy the password grant, the
+        browser flow in Lab 01 is the right way, but a lab
         needs a way to get a token from curl, and this is
         it."""
         form = await request.form()
@@ -348,8 +348,8 @@ def create_app(idp=None, vault=None, directory: Directory | None = None) -> Fast
     @app.post("/internal/sync")
     def internal_sync(claims: dict = Depends(_require_service)) -> dict:
         """A machine-only endpoint: only a service token
-        with the sync scope may call it. A person's token —
-        even an admin's — is refused (Lab 05)."""
+        with the sync scope may call it. A person's token,
+        even an admin's, is refused (Lab 05)."""
         return {
             "synced": len(app.state.directory.list_employees()),
             "by": tokens.token_subject(claims),

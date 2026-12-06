@@ -1,7 +1,7 @@
 # Roadmap
 
 Where Trust No One goes from here. Nothing here is
-promised — it is a list of things worth doing, in no
+promised, it is a list of things worth doing, in no
 particular order.
 
 ## Near term
@@ -11,7 +11,7 @@ particular order.
   not the product.
 - **Vault dynamic secrets.** The database password as a
   Vault-issued credential with a lease, instead of a
-  static secret — the next step after Lab 04.
+  static secret, the next step after Lab 04.
 - **Token introspection in the API.** The portal currently
   verifies tokens locally with the JWKS; an optional
   introspection path would show the tradeoff between the
@@ -32,7 +32,7 @@ particular order.
 
 ## Out of scope
 
-- Production hardening guides — this is a lab, not a
+- Production hardening guides: this is a lab, not a
   deployment checklist.
-- A second reference app — one portal, well understood,
+- A second reference app: one portal, well understood,
   beats two portals half understood.

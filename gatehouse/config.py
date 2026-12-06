@@ -6,8 +6,8 @@ Nothing in this file is a real secret: the Keycloak and Vault
 passwords below are the same throwaway demo credentials the
 seed scripts use, and the signing key is only ever used by
 the in-memory stand-in IdP. Lab 04 is about exactly this
-distinction — a value that lives in the code is not a secret,
-no matter how random it looks — and the one real secret the
+distinction, a value that lives in the code is not a secret,
+no matter how random it looks, and the one real secret the
 app needs (the database password) comes from Vault, not
 from here.
 """

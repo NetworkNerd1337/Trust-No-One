@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the portal behaves the way Lab 05 needs it to.
 
-A person's token — Alice's or Bob's — must be refused
+A person's token, Alice's or Bob's, must be refused
 the sync endpoint. A service token without the sync scope
 must be refused. A service token with it must get through.
 
@@ -37,7 +37,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     idp = FakeIdP()
@@ -59,7 +59,7 @@ def main() -> int:
         "/internal/sync", headers={"Authorization": f"Bearer {bob}"}
     )
     check(
-        "bob's token is refused too — even an admin is a person",
+        "bob's token is refused too, even an admin is a person",
         resp.status_code == 403,
         f"got {resp.status_code}",
     )

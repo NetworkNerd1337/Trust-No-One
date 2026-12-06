@@ -38,11 +38,11 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
-    # Rotate the secret first — the way you would after a
-    # leak — then start the app. A portal that reads from
+    # Rotate the secret first, the way you would after a
+    # leak, then start the app. A portal that reads from
     # Vault shows the rotated value; one with a hardcoded
     # password shows the old one.
     vault = FakeVault()

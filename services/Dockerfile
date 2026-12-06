@@ -1,4 +1,4 @@
-# Gatehouse services. One image, one command — the API.
+# Gatehouse services. One image, one command, the API.
 # The directory data is a JSON file the API reads on
 # start, seeded from data/seed.json.
 FROM python:3.13-slim

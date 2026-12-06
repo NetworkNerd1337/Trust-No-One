@@ -3,7 +3,7 @@
 code imports, the identity provider answers, the vault
 answers, and the API answers.
 
-This lab has no break — its verify just proves the setup
+This lab has no break, its verify just proves the setup
 works. It runs entirely against the in-memory stand-ins,
 so it needs no Docker and no live Keycloak or Vault.
 
@@ -42,7 +42,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     compose = yaml.safe_load((args.root / "docker-compose.yml").read_text())

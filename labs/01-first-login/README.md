@@ -1,4 +1,4 @@
-# Lab 01 — First login
+# Lab 01: First login
 
 Log in through the browser flow, and learn the one check
 that keeps someone else from logging in as you.
@@ -14,13 +14,13 @@ Logging in through a browser has three steps, and the
 redirects are the point:
 
 1. **The portal sends you to Keycloak.** `GET
-   /auth/login-url` builds an authorization URL — the
-   client id, the redirect back to the portal, the scopes —
-   and one extra value: `state`, a random string the portal
+   /auth/login-url` builds an authorization URL (the
+   client id, the redirect back to the portal, the scopes)
+and one extra value: `state`, a random string the portal
    remembers.
 2. **You log in at Keycloak.** Keycloak checks your
    password and sends your browser back to the portal with
-   a `code` — and the same `state` it was given.
+   a `code`, and the same `state` it was given.
 3. **The portal swaps the code for tokens.** `POST
    /auth/callback` hands the code to Keycloak's token
    endpoint and gets an access token, an ID token, and a
@@ -29,7 +29,7 @@ redirects are the point:
 The `state` is the whole security of step 3. Without it,
 an attacker can start a login of their own, get a code for
 *their* account, and trick *your* browser into finishing
-the login — and you are now logged in as the attacker,
+the login, and you are now logged in as the attacker,
 handing them everything you do next. That is a login CSRF
 attack, and it works on any callback that does not check
 the state.
@@ -63,7 +63,7 @@ curl -s "http://127.0.0.1:8000/auth/login-url?redirect_uri=http://127.0.0.1:8000
 ```
 
 Open the URL it returns, log in, and Keycloak sends you
-back to `/auth/callback?code=...&state=real-state` — the
+back to `/auth/callback?code=...&state=real-state`, the
 portal swaps the code and shows you Alice's tokens. Now
 do it again, but change the state in the URL to
 `forged-state` before you open it. The callback still
@@ -109,5 +109,5 @@ applies the fix for you.
 - The authorization code flow: redirect out, log in,
   code back, tokens out.
 - `state` is the callback's proof that the login is one
-  the portal started — without it, login CSRF works.
+  the portal started, without it, login CSRF works.
 - Codes are single-use, client-bound, and short-lived.

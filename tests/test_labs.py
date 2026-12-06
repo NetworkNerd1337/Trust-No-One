@@ -51,7 +51,7 @@ def copy_tree(tmp_path: Path, *names: str) -> Path:
 def test_lab_drill(tmp_path, lab):
     dest = copy_tree(tmp_path, "gatehouse", "data", "labs")
     # Lab 00's verify also reads the Compose file, and Lab 04's
-    # verify reads the app code — the drills copy it too.
+    # verify reads the app code, the drills copy it too.
     shutil.copy(ROOT / "docker-compose.yml", dest / "docker-compose.yml")
     verify = dest / "labs" / lab / "verify.py"
     break_it = dest / "labs" / lab / "break_it.py"
@@ -65,7 +65,7 @@ def test_lab_drill(tmp_path, lab):
 
     result = run_script(verify, dest)
     assert result.returncode != 0, (
-        f"verify passed on the broken portal — the break did nothing:\n{result.stdout}"
+        f"verify passed on the broken portal, the break did nothing:\n{result.stdout}"
     )
 
     result = run_script(fix_it, dest)
@@ -76,7 +76,7 @@ def test_lab_drill(tmp_path, lab):
 
 
 def test_lab_00_verify(tmp_path):
-    """Lab 00 has no break — its verify just proves the setup works."""
+    """Lab 00 has no break, its verify just proves the setup works."""
     dest = copy_tree(tmp_path, "gatehouse", "data", "labs")
     shutil.copy(ROOT / "docker-compose.yml", dest / "docker-compose.yml")
     result = run_script(dest / "labs" / "00-setup" / "verify.py", dest)

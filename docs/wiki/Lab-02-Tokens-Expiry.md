@@ -1,12 +1,12 @@
-# Lab 02 — Tokens and expiry
+# Lab 02: Tokens and expiry
 
 Read a token, watch it die, and learn why an expired
 token is a dead token.
 
 ## The concept
 
-A token is three base64 parts — header, claims, signature
-— and the signature is the whole point. Anyone can read
+A token is three base64 parts: header, claims, signature
+and the signature is the whole point. Anyone can read
 the claims; only the identity provider can sign them. The
 portal verifies every token it is handed, and it checks
 four things: the signature, the issuer, the audience, and
@@ -15,7 +15,7 @@ the expiry.
 Access tokens in this stack live 300 seconds. That is
 deliberate: short enough that expiry is something you
 watch happen, long enough to do a lab step. The refresh
-token is what keeps you logged in past that — it trades
+token is what keeps you logged in past that; it trades
 for a new access token, and using it invalidates the old
 one. That rotation is what makes a stolen refresh token
 work exactly once.
@@ -29,7 +29,7 @@ TOKEN=$(curl -s -X POST http://127.0.0.1:8080/realms/gatehouse/protocol/openid-c
 python3 -c "import jwt,sys; print(jwt.decode(sys.argv[1], options={'verify_signature': False}))" "$TOKEN"
 ```
 
-The `exp` is a Unix timestamp — five minutes from when
+The `exp` is a Unix timestamp, five minutes from when
 you logged in. The `realm_access.roles` list is what Lab
 03 reads.
 
@@ -67,4 +67,4 @@ and a token from another issuer is refused. If you get
 stuck, `python labs/02-tokens-expiry/fix_it.py` applies
 the fix for you.
 
-Next: [Lab 03 — Roles and scopes](Lab-03-Roles-Scopes)
+Next: [Lab 03: Roles and scopes](Lab-03-Roles-Scopes)

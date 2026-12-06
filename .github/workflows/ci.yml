@@ -1,4 +1,4 @@
-# CI: unit and config tests only — no Docker on the runner
+# CI: unit and config tests only, no Docker on the runner
 # for the app tests. The lab verify scripts run against the
 # in-memory stand-ins, so everything here works without a
 # Docker daemon.

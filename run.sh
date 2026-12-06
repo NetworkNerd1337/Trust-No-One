@@ -2,7 +2,7 @@
 # Start the Gatehouse portal API on 127.0.0.1:8000, outside Docker.
 # Run this from the repo root, after Lab 00 created the virtualenv.
 # With no GATEHOUSE_IDP/GATEHOUSE_VAULT set the API runs on the
-# in-memory stand-ins; the full stack — real Keycloak and Vault —
+# in-memory stand-ins; the full stack, real Keycloak and Vault,
 # comes from `docker compose up -d`. See Lab 00.
 set -euo pipefail
 cd "$(dirname "$0")"

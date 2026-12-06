@@ -1,4 +1,4 @@
-# Lab 05 — Service-to-service auth
+# Lab 05: Service-to-service auth
 
 Let a machine log in as itself, and learn why a person's
 token must never open a machine's door.
@@ -6,8 +6,8 @@ token must never open a machine's door.
 ## The concept
 
 People log in with a username and a password. Machines
-log in with a client id and a client secret — the client
-credentials grant — and the token they get has no human
+log in with a client id and a client secret (the client
+credentials grant) and the token they get has no human
 behind it. Its subject is the client itself: `sub` and
 `azp` are the same client id, and there is no username in
 it at all.
@@ -26,8 +26,8 @@ the endpoint.
 python labs/05-service-auth/break_it.py
 ```
 
-The service check stops checking. Log in as Alice — an
-ordinary employee, not even an admin — and call the sync
+The service check stops checking. Log in as Alice (an
+ordinary employee, not even an admin) and call the sync
 endpoint with her token: it answers 200, and the sync
 runs. Any stolen user token is now a service token.
 
@@ -52,9 +52,9 @@ def _require_service(request: Request) -> dict:
 ```
 
 The rule: **a machine endpoint checks that the caller is
-a machine, and that it carries the scope — not just that
+a machine, and that it carries the scope; not just that
 it is logged in.** Get a service token with the client
-credentials grant and try again: 200 — the machine gets
+credentials grant and try again: 200; the machine gets
 through, and only the machine.
 
 ## Check your work
@@ -69,4 +69,4 @@ service token with it gets through. If you get stuck,
 `python labs/05-service-auth/fix_it.py` applies the fix
 for you.
 
-Next: [Lab 06 — Sessions and logout](Lab-06-Sessions-Logout)
+Next: [Lab 06: Sessions and logout](Lab-06-Sessions-Logout)

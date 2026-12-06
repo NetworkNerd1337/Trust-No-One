@@ -1,5 +1,5 @@
 """Baseline tests: the fake identity provider, the fake
-vault, the tokens, and the API endpoints — before any lab
+vault, the tokens, and the API endpoints, before any lab
 breaks anything.
 """
 

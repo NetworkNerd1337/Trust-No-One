@@ -25,7 +25,7 @@ flowchart LR
    token, checks its own revocation list, then checks
    roles or scopes.
 3. **Keycloak** issued the token and is the source of
-   truth for who someone is — the API trusts it, and
+   truth for who someone is; the API trusts it, and
    verifies it, on every request.
 4. **Vault** holds the database password, which the API
    reads once at startup with its AppRole identity.
@@ -44,7 +44,7 @@ Logging in, in the order it happens:
 4. Every later request carries the access token in an
    `Authorization: Bearer` header. `_require_auth`
    verifies the signature, the issuer, the audience, and
-   the expiry — and checks the revocation list.
+   the expiry, and checks the revocation list.
 5. `POST /auth/token` with `grant_type=refresh_token`
    trades a refresh token for a new access token, and
    invalidates the old refresh token.
@@ -59,7 +59,7 @@ Logging in, in the order it happens:
 | `gatehouse-web` | public | authorization code, password, refresh | `sub` is the user, `azp` is the client |
 | `gatehouse-service` | confidential | client credentials | `sub` and `azp` are the client, scope `sync` |
 
-A service token has no human behind it — that is how the
+A service token has no human behind it; that is how the
 API tells a machine from a person.
 
 ## The stand-ins
@@ -67,10 +67,10 @@ API tells a machine from a person.
 `gatehouse/identity.py` and `gatehouse/vault.py` each hold
 two implementations of the same interface:
 
-- `FakeIdP` and `FakeVault` — in-memory stand-ins, used by
+- `FakeIdP` and `FakeVault`: in-memory stand-ins, used by
   the verify scripts and the tests, so everything runs
   without Docker.
-- `RealIdP` and `RealVault` — the real Keycloak and Vault,
+- `RealIdP` and `RealVault`: the real Keycloak and Vault,
   over HTTP, used when the environment variables in
   `run.sh` are set.
 

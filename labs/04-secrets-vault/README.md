@@ -1,4 +1,4 @@
-# Lab 04 — Secrets in Vault
+# Lab 04: Secrets in Vault
 
 Find the password sitting in the code, move it to Vault,
 and learn why deleting it from the code is not enough.
@@ -6,22 +6,22 @@ and learn why deleting it from the code is not enough.
 ## Goal
 
 Prove the portal reads its database password from Vault
-— and prove no copy of it is left in the code.
+and prove no copy of it is left in the code.
 
 ## The concept, in plain language
 
 A secret in the code is not a secret. It is in every
 checkout, every copy of the repo, every backup, every
-contractor's laptop — and in the git history, where it
+contractor's laptop, and in the git history, where it
 stays forever. Deleting the line does not delete it from
 history: `git log -p` shows it to anyone who looks. The
-only fix for a leaked secret is to rotate it — make the
-old value worthless — and then stop putting secrets in
+only fix for a leaked secret is to rotate it (make the
+old value worthless) and then stop putting secrets in
 code.
 
 Vault is the other side of that deal. The secret lives in
 one place, behind a policy, and the app asks for it at
-startup with its own identity — an AppRole role id plus a
+startup with its own identity; an AppRole role id plus a
 secret id, a machine's username and password. The token
 Vault hands back is bound to a policy: read-only on the
 gatehouse secrets, nothing else. The app never sees the
@@ -30,7 +30,7 @@ script.
 
 Two facts that matter everywhere in this series:
 
-- **A secret's value is not the secret — the access to
+- **A secret's value is not the secret; the access to
   it is.** Vault does not make a password stronger; it
   makes it reachable by one identity, through one policy,
   with an expiry.
@@ -53,7 +53,7 @@ app stops reading the password from Vault and uses a
 hardcoded one instead.
 
 Prove it on the live stack. Rotate the password in Vault
-— the way you would after a leak:
+the way you would after a leak:
 
 ```bash
 export VAULT_TOKEN=root-demo-token
@@ -70,7 +70,7 @@ TOKEN=$(curl -s -X POST http://127.0.0.1:8080/realms/gatehouse/protocol/openid-c
 curl -s http://127.0.0.1:8000/admin/secrets -H "Authorization: Bearer $TOKEN"
 ```
 
-It still answers the old password — the one in the code.
+It still answers the old password; the one in the code.
 Vault has the new one, and the portal never asked. The
 rotation changed nothing, because the app does not read
 from Vault at all. That is what "the secret is in the
@@ -113,7 +113,7 @@ for you.
 ## What you learned
 
 - A secret in code is in every checkout and in git
-  history forever — deletion does not undo a leak.
+  history forever, deletion does not undo a leak.
 - Rotation is the fix for a leak; Vault is the place the
   new value lives.
 - An app reads secrets with its own identity (AppRole),

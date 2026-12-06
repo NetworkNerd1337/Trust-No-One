@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Break the portal the way the capstone describes: five
-bugs at once — one from each of Labs 02, 03, 04, 05, and
+bugs at once, one from each of Labs 02, 03, 04, 05, and
 06.
 
 Run from the repo root:

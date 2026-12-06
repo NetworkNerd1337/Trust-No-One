@@ -1,4 +1,4 @@
-# Capstone — The breach
+# Capstone: The breach
 
 It is the morning of the access review, and the portal is
 wide open in five places at once: a leaked token, an
@@ -8,7 +8,7 @@ history. Find the holes, revoke, rotate, restore.
 ## The scenario
 
 Last night a build log was pasted into a public channel,
-and it was not just a build log. It had a token in it —
+and it was not just a build log. It had a token in it,
 and by the time anyone noticed, the same token had been
 used to call the admin endpoints, and the service
 account's client secret was being used from a laptop that
@@ -17,15 +17,15 @@ the portal before it starts.
 
 Five things are wrong, one from each of the earlier labs:
 
-1. **Expired tokens are accepted** — the expiry is never
+1. **Expired tokens are accepted**: the expiry is never
    verified.
-2. **Alice can open the admin pages** — the role check is
+2. **Alice can open the admin pages**: the role check is
    gone.
-3. **The database password is hardcoded in the code** —
+3. **The database password is hardcoded in the code**,
    rotating it in Vault changes nothing.
-4. **Any user token can call the machine endpoints** —
+4. **Any user token can call the machine endpoints**,
    the service check is gone.
-5. **Logout revokes nothing** — the old tokens keep
+5. **Logout revokes nothing**: the old tokens keep
    working after logout.
 
 ## Break it
@@ -60,11 +60,11 @@ job. The questions to answer, in order:
 Fixing the code is half the job. The other half is the
 incident response:
 
-1. **Revoke.** Log every affected token out — revoke the
+1. **Revoke.** Log every affected token out, revoke the
    refresh tokens and end the sessions in Keycloak, and
    put the access tokens' ids on the revocation list.
 2. **Rotate.** Rotate the service client secret in
-   Keycloak, and rotate the database password in Vault —
+   Keycloak, and rotate the database password in Vault,
    and only then check that the portal picks up the new
    value. The old secret in the git history is dead the
    moment the rotation lands, and it stays dead because
@@ -81,7 +81,7 @@ python capstone/verify.py
 All nine checks green means the portal is fixed and the
 breach is closed. If you get stuck,
 `python capstone/fix_it.py` applies all five fixes for
-you — but do it by hand first. The incident response
+you, but do it by hand first. The incident response
 above is the part the fix script cannot do for you.
 
 Next: [The Portal](The-Portal)

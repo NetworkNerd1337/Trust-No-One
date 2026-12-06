@@ -1,4 +1,4 @@
-# Lab 06 — Sessions and logout
+# Lab 06: Sessions and logout
 
 Log out, and learn why the token you just abandoned is
 still a key.
@@ -6,7 +6,7 @@ still a key.
 ## Goal
 
 Prove that after logout, the old access token and the old
-refresh token are both dead — and a fresh login still
+refresh token are both dead, and a fresh login still
 works.
 
 ## The concept, in plain language
@@ -15,7 +15,7 @@ Logging out feels final, but a token does not know you
 logged out. An access token is a signed statement that
 expires in five minutes; nothing about logging out
 changes the signature, the expiry, or the claims. Until
-it expires, it is still a key — and anyone holding a copy
+it expires, it is still a key, and anyone holding a copy
 can use it.
 
 So a real logout has to do three things, and this lab is
@@ -23,13 +23,13 @@ about the one that is easy to forget:
 
 1. **Revoke the refresh token.** The refresh token is
    what keeps the login alive past five minutes. Keycloak
-   revokes it when the session ends — and in this portal,
+   revokes it when the session ends, and in this portal,
    the logout endpoint asks Keycloak to revoke it.
 2. **End the session at the identity provider.** Keycloak
    tracks sessions; ending one kills every refresh token
    that session issued. That is the back-channel logout.
 3. **Refuse the access token anyway.** Keycloak cannot
-   revoke an individual access token — there is no such
+   revoke an individual access token; there is no such
    operation. So the API keeps its own revocation list:
    the `jti` of every access token handed back at logout
    goes on it, and `_require_auth` checks the list on
@@ -38,7 +38,7 @@ about the one that is easy to forget:
 Skip any one of those and the logout is theatre: the
 refresh token buys a new access token, or the old access
 token works until it expires on its own. The revocation
-list is the only one of the three that lives in the API —
+list is the only one of the three that lives in the API,
 and it is the one this lab breaks.
 
 The logout lives in `gatehouse/api.py`, in `logout`. The
@@ -77,7 +77,7 @@ curl -s http://127.0.0.1:8000/me -H "Authorization: Bearer $TOKEN"
 
 It answers 200, with Alice's name, after she logged out.
 And the refresh token still trades for a new access token
-too. The logout changed nothing — the session is still
+too. The logout changed nothing; the session is still
 alive at Keycloak, and the API never wrote the token's id
 on its list. A token copied before logout works until it
 expires, and the refresh token works until the session
@@ -101,8 +101,8 @@ if username is not None:
 ```
 
 The rule: **logout revokes everything the login issued
-— the refresh token, the access token's id, and the
-session — or it is not a logout.** Restart the API and
+the refresh token, the access token's id, and the
+session, or it is not a logout.** Restart the API and
 log out again: the old token answers 401, the old refresh
 token is refused, and a fresh login works.
 
@@ -120,10 +120,10 @@ applies the fix for you.
 
 ## What you learned
 
-- An access token does not know you logged out — it is
+- An access token does not know you logged out; it is
   valid until it expires.
 - A real logout revokes the refresh token, ends the
   session, and refuses the access token's id.
 - Keycloak cannot revoke an individual access token, so
-  the API keeps its own revocation list — and must check
+  the API keeps its own revocation list, and must check
   it on every request.

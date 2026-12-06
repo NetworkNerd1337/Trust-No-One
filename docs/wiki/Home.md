@@ -4,9 +4,6 @@ Identity, auth, and secrets, learned by breaking them.
 One small portal, eight labs, one real thing broken and
 fixed in each.
 
-Part of the Breaking Prod lab venture. Each series stands
-alone — pick any one, in any order.
-
 The reference app is **Gatehouse**: a small internal staff
 portal. Employees log in through Keycloak, the API checks
 roles and scopes, and the app's secrets live in Vault.
@@ -16,7 +13,7 @@ about 2 GB of free RAM.
 **Every credential in this repo is a demo credential.**
 The Keycloak passwords, the service client secret, and the
 Vault root token are throwaway values for a lab on a
-laptop. They protect nothing real — and Lab 04 is about
+laptop. They protect nothing real, and Lab 04 is about
 exactly that distinction.
 
 ## Quick start
@@ -27,7 +24,7 @@ cd Trust-No-One
 docker compose up -d
 ```
 
-Wait for Keycloak (poll, do not guess — it takes a minute
+Wait for Keycloak (poll, do not guess; it takes a minute
 or more), then log in as Alice and prove a token flows:
 
 ```bash
@@ -50,7 +47,7 @@ Lab 00 walks through all of this in detail.
 
 | Lab | Title | What breaks |
 | --- | --- | --- |
-| 00 | [Setup](Lab-00-Setup) | — (get the stack running) |
+| 00 | [Setup](Lab-00-Setup) | Nothing (get the stack running) |
 | 01 | [First login](Lab-01-First-Login) | The callback stops checking the state, so any login is accepted |
 | 02 | [Tokens and expiry](Lab-02-Tokens-Expiry) | The expiry is never verified, so dead tokens still work |
 | 03 | [Roles and scopes](Lab-03-Roles-Scopes) | The admin check stops checking the role, so anyone is an admin |
@@ -61,11 +58,11 @@ Lab 00 walks through all of this in detail.
 
 ## How a lab works
 
-1. **Break it** — run the lab's `break_it.py`.
-2. **See it fail** — log in, call the endpoint, watch the
+1. **Break it**: run the lab's `break_it.py`.
+2. **See it fail**: log in, call the endpoint, watch the
    wrong behaviour with your own eyes.
-3. **Fix it** — edit the code, following the fix-it steps.
-4. **Prove it** — run the lab's `verify.py`. All checks green
+3. **Fix it**: edit the code, following the fix-it steps.
+4. **Prove it**: run the lab's `verify.py`. All checks green
    means the lab is done. The verify scripts run against
    small in-memory stand-ins for Keycloak and Vault, so they
    work without Docker.
@@ -75,7 +72,15 @@ every lab's break at once: `python labs/reset-all.py`.
 
 ## The series
 
-This is one of a series of hands-on labs — see the full list
-in [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod).
+This is one of six labs in the Application Platform Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
 
-Next: [Lab 00 — Setup](Lab-00-Setup)
+- [404 Not Found](https://github.com/NetworkNerd1337/404-Not-Found): APIs and backends with FastAPI (versioning, pagination, rate limits)
+- [Lost in Transit](https://github.com/NetworkNerd1337/Lost-in-Transit): message queues with RabbitMQ (dead letters, retries, durability)
+- [Cache Money](https://github.com/NetworkNerd1337/Cache-Money): caching with Redis (TTLs, stampedes, stale reads)
+- **Trust No One** (this repo): identity, auth and secrets with Keycloak and Vault
+- [Hack Yourself](https://github.com/NetworkNerd1337/Hack-Yourself): web app security, attacking and then patching a vulnerable shop
+- [Run It Again](https://github.com/NetworkNerd1337/Run-It-Again): configuration management with Ansible (idempotency, drift, roles)
+
+More series live on the [Learning Labs](https://ryanthomashuff.com/learning-labs/) page.
+
+Next: [Lab 00: Setup](Lab-00-Setup)

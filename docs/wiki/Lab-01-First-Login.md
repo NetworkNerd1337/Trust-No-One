@@ -1,4 +1,4 @@
-# Lab 01 — First login
+# Lab 01: First login
 
 Log in through the browser flow, and learn the one check
 that keeps someone else from logging in as you.
@@ -8,13 +8,13 @@ that keeps someone else from logging in as you.
 Logging in through a browser has three steps:
 
 1. **The portal sends you to Keycloak.** `GET
-   /auth/login-url` builds an authorization URL — the
-   client id, the redirect back to the portal, the scopes —
-   and one extra value: `state`, a random string the portal
+   /auth/login-url` builds an authorization URL (the
+   client id, the redirect back to the portal, the scopes)
+and one extra value: `state`, a random string the portal
    remembers.
 2. **You log in at Keycloak.** Keycloak checks your
    password and sends your browser back to the portal with
-   a `code` — and the same `state` it was given.
+   a `code`, and the same `state` it was given.
 3. **The portal swaps the code for tokens.** `POST
    /auth/callback` hands the code to Keycloak's token
    endpoint and gets an access token, an ID token, and a
@@ -23,7 +23,7 @@ Logging in through a browser has three steps:
 The `state` is the whole security of step 3. Without it,
 an attacker can start a login of their own, get a code for
 *their* account, and trick *your* browser into finishing
-the login — and you are now logged in as the attacker.
+the login, and you are now logged in as the attacker.
 That is a login CSRF attack, and it works on any callback
 that does not check the state.
 
@@ -38,7 +38,7 @@ python labs/01-first-login/break_it.py
 ```
 
 The callback stops checking the state. Get a login URL,
-open it, log in as Alice — then do it again, but change
+open it, log in as Alice; then do it again, but change
 the state in the URL to `forged-state` before you open it.
 The callback still succeeds: the portal never checked
 whether the login was one it started.
@@ -73,4 +73,4 @@ twice is rejected. If you get stuck,
 `python labs/01-first-login/fix_it.py` applies the fix
 for you.
 
-Next: [Lab 02 — Tokens and expiry](Lab-02-Tokens-Expiry)
+Next: [Lab 02: Tokens and expiry](Lab-02-Tokens-Expiry)

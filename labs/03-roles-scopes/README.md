@@ -1,4 +1,4 @@
-# Lab 03 — Roles and scopes
+# Lab 03: Roles and scopes
 
 Give Alice an admin page she must not have, and learn
 the difference between who you are and what you may do.
@@ -6,7 +6,7 @@ the difference between who you are and what you may do.
 ## Goal
 
 Prove the admin pages refuse a logged-in user who is not
-an admin — and prove an admin still gets in.
+an admin, and prove an admin still gets in.
 
 ## The concept, in plain language
 
@@ -18,7 +18,7 @@ does not have it. Bob does.
 
 Keycloak carries the roles inside the access token, in
 `realm_access.roles`. The portal reads them on every
-request to an admin page — it does not ask Keycloak again,
+request to an admin page; it does not ask Keycloak again,
 and it does not trust a role the token does not carry.
 
 Roles and scopes answer different questions:
@@ -27,8 +27,8 @@ Roles and scopes answer different questions:
   `employee`. Roles change rarely, and they are about the
   person (or the service).
 - **A scope says what this token may do.** `openid`,
-  `sync`. Scopes change per login — the same person gets
-  different scopes from different clients — and they are
+  `sync`. Scopes change per login (the same person gets
+  different scopes from different clients) and they are
   about the token.
 
 Confusing them is the classic mistake: checking "is this
@@ -59,11 +59,11 @@ TOKEN=$(curl -s -X POST http://127.0.0.1:8080/realms/gatehouse/protocol/openid-c
 curl -s http://127.0.0.1:8000/admin -H "Authorization: Bearer $TOKEN"
 ```
 
-It answers 200, with the admin dashboard — and
+It answers 200, with the admin dashboard, and
 `/admin/secrets` answers too, with the database password.
 Alice never had the admin role; the portal just stopped
 asking. In Keycloak's admin console, Alice still has only
-the employee role — the identity provider was never the
+the employee role, the identity provider was never the
 problem. The API was.
 
 ## Fix it
@@ -82,10 +82,10 @@ def _require_admin(request: Request) -> dict:
     return claims
 ```
 
-The rule: **authentication is not authorization — check
+The rule: **authentication is not authorization, check
 the role on every privileged route, every time.** Restart
 the API and ask as Alice again: 403. Log in as Bob and
-ask: 200. The same token, the same endpoint — the role is
+ask: 200. The same token, the same endpoint; the role is
 the difference.
 
 ## Check your work

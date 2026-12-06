@@ -4,20 +4,20 @@
 
 Yes, for the live stack: Keycloak and Vault run in
 containers. The verify scripts and the tests do not need
-it — they run against the in-memory stand-ins in
+it, they run against the in-memory stand-ins in
 `gatehouse/identity.py` and `gatehouse/vault.py`.
 
 ## Do I need to know Keycloak or Vault already?
 
 No. Lab 00 assumes nothing, and each lab explains the
 concept in plain language before it breaks anything.
-Some Python helps — the fixes are small edits to a
+Some Python helps, the fixes are small edits to a
 FastAPI app.
 
 ## How long does a lab take?
 
-About 30–45 minutes each. The capstone takes a bit
-longer — it is five bugs at once.
+About 30 to 45 minutes each. The capstone takes a bit
+longer, it is five bugs at once.
 
 ## How much RAM do I need?
 
@@ -27,7 +27,7 @@ without Docker.
 
 ## Are the credentials real?
 
-No. Every credential in this repo is a demo credential —
+No. Every credential in this repo is a demo credential,
 the Keycloak passwords, the service client secret, the
 Vault root token. They protect nothing real. Lab 04 is
 about exactly that distinction: a demo password is fine
@@ -52,7 +52,7 @@ readiness endpoint; never guess with a fixed sleep.
 
 So expiry is something you watch happen instead of
 something you read about. The refresh token is what
-keeps you logged in — Lab 02 shows how.
+keeps you logged in. Lab 02 shows how.
 
 ## What if I break something I cannot fix?
 

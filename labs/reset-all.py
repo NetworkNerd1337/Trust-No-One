@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Reset the whole lab: undo every lab's break — and the
-capstone's — so the portal code is back to its correct
+"""Reset the whole lab: undo every lab's break, and the
+capstone's, so the portal code is back to its correct
 state.
 
 Run from the repo root:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fix the portal the way the capstone describes: apply
-all five fixes — one from each of Labs 02, 03, 04, 05,
+all five fixes, one from each of Labs 02, 03, 04, 05,
 and 06.
 
 Run from the repo root:

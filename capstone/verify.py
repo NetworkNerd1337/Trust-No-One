@@ -41,7 +41,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     # The secret is rotated before the app starts, the way
@@ -55,7 +55,7 @@ def main() -> int:
     idp = FakeIdP()
     client = TestClient(create_app(idp=idp, vault=vault))
 
-    # Bug 1 — the expired token in the support ticket.
+    # Bug 1, the expired token in the support ticket.
     expired = idp.token_for("alice", expires_in=-10)
     resp = client.get("/me", headers={"Authorization": f"Bearer {expired}"})
     check(
@@ -64,7 +64,7 @@ def main() -> int:
         f"got {resp.status_code}",
     )
 
-    # Bug 2 — the admin pages open to anyone.
+    # Bug 2, the admin pages open to anyone.
     alice = idp.token_for("alice")
     bob = idp.token_for("bob")
     resp = client.get("/admin", headers={"Authorization": f"Bearer {alice}"})
@@ -88,7 +88,7 @@ def main() -> int:
         f"got {resp.status_code}",
     )
 
-    # Bug 3 — the password in git history.
+    # Bug 3, the password in git history.
     resp = client.get(
         "/admin/secrets", headers={"Authorization": f"Bearer {bob}"}
     )
@@ -99,7 +99,7 @@ def main() -> int:
         f"got {resp.status_code} {resp.text[:120]}",
     )
 
-    # Bug 4 — the doors open in both directions.
+    # Bug 4, the doors open in both directions.
     service_sync = idp.service_token_for(scope="sync")
     resp = client.post(
         "/internal/sync", headers={"Authorization": f"Bearer {alice}"}
@@ -118,7 +118,7 @@ def main() -> int:
         f"got {resp.status_code}",
     )
 
-    # Bug 5 — the logout that does nothing.
+    # Bug 5, the logout that does nothing.
     resp = client.post(
         "/auth/token",
         data={

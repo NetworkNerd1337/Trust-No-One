@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tokens: minting and verifying the JWTs the portal runs on.
 
-A token is three base64 parts — header, claims, signature —
+A token is three base64 parts, header, claims, signature,
 and the signature is the whole point: anyone can read the
 claims, but only the identity provider can sign them. The
 API verifies every token it is handed: the signature, the
@@ -29,7 +29,7 @@ class TokenError(Exception):
 class RevocationList:
     """The tokens this API has decided not to trust any more.
 
-    Access tokens cannot be un-issued — once signed, a token
+    Access tokens cannot be un-issued, once signed, a token
     is valid until it expires. The only way to kill one early
     is for every API to remember its ID (the `jti` claim) and
     refuse it. That list is what logout writes to (Lab 06).
@@ -61,7 +61,7 @@ def mint_token(
     expires_in: int = 300,
     session_id: str | None = None,
 ) -> str:
-    """Sign a token. `expires_in` may be negative — the tests
+    """Sign a token. `expires_in` may be negative, the tests
     and Lab 02 use that to mint an already-expired token."""
     now = int(time.time())
     claims = {
@@ -85,7 +85,7 @@ def mint_token(
 
 def decode_unverified(token: str) -> dict:
     """Read the claims without checking anything. Useful for
-    showing a learner what is inside a token — never for
+    showing a learner what is inside a token, never for
     deciding whether to trust it."""
     return jwt.decode(token, options={"verify_signature": False})
 
@@ -100,8 +100,8 @@ def verify_token(
 ) -> dict:
     """Verify a token and return its claims.
 
-    Checks the signature, the expiry, the issuer, and — when
-    an audience is given — the audience. PyJWT verifies the
+    Checks the signature, the expiry, the issuer, and, when
+    an audience is given, the audience. PyJWT verifies the
     expiry by default; Lab 02 breaks exactly that, by
     passing ``verify_exp: False``.
 

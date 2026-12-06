@@ -1,4 +1,4 @@
-# Lab 03 — Roles and scopes
+# Lab 03: Roles and scopes
 
 Give Alice an admin page she must not have, and learn
 the difference between who you are and what you may do.
@@ -13,7 +13,7 @@ does not have it. Bob does.
 
 Keycloak carries the roles inside the access token, in
 `realm_access.roles`. The portal reads them on every
-request to an admin page — it does not ask Keycloak again,
+request to an admin page; it does not ask Keycloak again,
 and it does not trust a role the token does not carry.
 
 Roles and scopes answer different questions: a role says
@@ -29,7 +29,7 @@ python labs/03-roles-scopes/break_it.py
 ```
 
 The admin check stops checking the role. Log in as Alice
-and ask for the admin dashboard: it answers 200 — and
+and ask for the admin dashboard: it answers 200, and
 `/admin/secrets` answers too, with the database password.
 In Keycloak's admin console, Alice still has only the
 employee role. The identity provider was never the
@@ -51,7 +51,7 @@ def _require_admin(request: Request) -> dict:
     return claims
 ```
 
-The rule: **authentication is not authorization — check
+The rule: **authentication is not authorization, check
 the role on every privileged route, every time.**
 
 ## Check your work
@@ -65,4 +65,4 @@ token at all is refused. If you get stuck,
 `python labs/03-roles-scopes/fix_it.py` applies the fix
 for you.
 
-Next: [Lab 04 — Secrets in Vault](Lab-04-Secrets-Vault)
+Next: [Lab 04: Secrets in Vault](Lab-04-Secrets-Vault)

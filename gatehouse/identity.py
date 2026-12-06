@@ -6,12 +6,12 @@ The real path is Keycloak over OIDC: the API exchanges codes
 and refresh tokens at the token endpoint, verifies access
 tokens against the JWKS endpoint, and ends sessions through
 the Admin API. `RealIdP` is that client, written with plain
-`requests` — no OIDC library — so a learner can read every
+`requests`, no OIDC library, so a learner can read every
 request it makes.
 
-The stand-in is `FakeIdP`. It implements the same flows —
+The stand-in is `FakeIdP`. It implements the same flows,
 authorization code, password grant, client credentials,
-refresh with rotation, introspection, revocation — and signs
+refresh with rotation, introspection, revocation, and signs
 real JWTs (HS256, demo key), so the API code, the lab verify
 scripts, and the test suite can run without Keycloak. A lab
 that needs the live stack says so in its README; everything
@@ -130,7 +130,7 @@ class FakeIdP:
         self, code: str, client_id: str, redirect_uri: str
     ) -> dict:
         """Swap a code for tokens. Single-use, client-bound,
-        redirect-bound, short-lived — a code that fails any
+        redirect-bound, short-lived, a code that fails any
         of those is rejected."""
         record = self._codes.pop(code, None)
         if record is None:
@@ -177,8 +177,8 @@ class FakeIdP:
 
     def refresh_grant(self, refresh_token: str, client_id: str) -> dict:
         """Swap a refresh token for a new token set. The old
-        refresh token is invalidated the moment it is used —
-        rotation — so a stolen one works exactly once."""
+        refresh token is invalidated the moment it is used,
+        rotation, so a stolen one works exactly once."""
         record = self._refresh_tokens.pop(refresh_token, None)
         if record is None:
             raise IdentityError("invalid_grant: unknown refresh token")
@@ -280,7 +280,7 @@ class FakeIdP:
     ) -> str:
         """Mint one access token directly. The tests and the
         verify scripts use this to get a token with exact
-        properties — an expired one, or one with a role the
+        properties, an expired one, or one with a role the
         user does not have. It is a test helper, not a flow."""
         user = config.DEMO_USERS.get(username)
         if user is None:
@@ -314,7 +314,7 @@ class FakeIdP:
 
     def verify_token(self, token: str) -> dict:
         """Verify a token the way the API does: signature,
-        issuer, expiry — and not on the revocation list."""
+        issuer, expiry, and not on the revocation list."""
         claims = tokens.verify_token(token, key=self.key, issuer=self.issuer)
         if claims["jti"] in self._revoked_jtis:
             raise tokens.TokenError("token revoked")
@@ -323,7 +323,7 @@ class FakeIdP:
     def introspect(self, token: str) -> dict:
         """The token introspection answer: active, and the
         claims when active. A revoked or expired token is
-        inactive — that is what the API should ask before
+        inactive, that is what the API should ask before
         trusting a token it cannot verify itself."""
         try:
             claims = self.verify_token(token)
@@ -347,7 +347,7 @@ class FakeIdP:
     def end_session(self, username: str) -> int:
         """End every session a user has: revoke every refresh
         token that session issued. Access tokens already out
-        in the world stay valid until they expire — that is
+        in the world stay valid until they expire, that is
         the gap Lab 06 closes with the API's own revocation
         list."""
         doomed = [
@@ -370,7 +370,7 @@ class RealIdP:
     endpoints, no OIDC library, so every request is visible
     in the code.
 
-    Keycloak is slow to start — the constructor polls the
+    Keycloak is slow to start, the constructor polls the
     discovery document for up to five minutes before giving
     up, the same way Lab 00 teaches the learner to poll.
     """
@@ -516,8 +516,8 @@ class RealIdP:
     def verify_token(self, token: str) -> dict:
         """Verify a Keycloak token: RS256 signature against
         the JWKS, issuer, expiry. The audience is not
-        checked here — Keycloak's `aud` claim depends on
-        audience mappers — the authorized party (`azp`) is
+        checked here, Keycloak's `aud` claim depends on
+        audience mappers, the authorized party (`azp`) is
         the claim the API trusts for which client asked for
         the token."""
         import jwt as pyjwt
@@ -557,8 +557,8 @@ class RealIdP:
 
     def revoke_token(self, token: str) -> None:
         """Ask Keycloak to revoke a token. For a refresh
-        token this works. For an access token it does not —
-        Keycloak has no per-access-token revocation — which
+        token this works. For an access token it does not,
+        Keycloak has no per-access-token revocation, which
         is exactly why the API keeps its own revocation list
         (Lab 06)."""
         url = self._discovery_value("revocation_endpoint")
@@ -577,7 +577,7 @@ class RealIdP:
         API: log in as the bootstrap admin, find the user,
         delete their sessions. Refresh tokens die with the
         session; access tokens still live until they expire.
-        Best effort — a failure here is logged, not fatal,
+        Best effort, a failure here is logged, not fatal,
         because the API's own revocation list is the backstop."""
         try:
             admin = self.password_grant(

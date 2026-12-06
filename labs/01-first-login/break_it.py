@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Break the portal the way Lab 01 describes: the callback
-stops checking the state, so any callback is accepted —
+stops checking the state, so any callback is accepted,
 including one an attacker forged.
 
 Run from the repo root:

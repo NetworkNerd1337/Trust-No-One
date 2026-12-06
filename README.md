@@ -9,23 +9,20 @@ Identity, auth, and secrets, learned by breaking them.
 One small portal, eight labs, one real thing broken and
 fixed in each.
 
-Part of the Breaking Prod lab venture. Each series stands
-alone — pick any one, in any order.
-
 The reference app is **Gatehouse**: a small internal staff
 portal. Employees log in through Keycloak, the API checks
 roles and scopes, and the app's secrets live in Vault.
 Docker Compose, pure Python, runs on any laptop with
-about 2 GB of free RAM — this is the heaviest stack of
+about 2 GB of free RAM; this is the heaviest stack of
 the series, and Lab 00 says so plainly. Each lab breaks
-one thing about how identity works — the login, the
+one thing about how identity works (the login, the
 expiry, the role, the secret, the service account, the
-logout — and you fix it, then prove it with a script.
+logout) and you fix it, then prove it with a script.
 
 **Every credential in this repo is a demo credential.**
 The Keycloak passwords, the service client secret, and
 the Vault root token are throwaway values for a lab on a
-laptop. They protect nothing real — and Lab 04 is about
+laptop. They protect nothing real, and Lab 04 is about
 exactly that distinction.
 
 ## Quick start
@@ -36,7 +33,7 @@ cd Trust-No-One
 docker compose up -d
 ```
 
-Wait for Keycloak (poll, do not guess — it takes a minute
+Wait for Keycloak (poll, do not guess; it takes a minute
 or more):
 
 ```bash
@@ -71,7 +68,7 @@ python3 -m venv .venv
 
 | Lab | Title | What breaks |
 | --- | --- | --- |
-| 00-setup | Setup | — (get the stack running) |
+| 00-setup | Setup | Nothing (get the stack running) |
 | 01-first-login | First login | The callback stops checking the state, so any login is accepted |
 | 02-tokens-expiry | Tokens and expiry | The expiry is never verified, so dead tokens still work |
 | 03-roles-scopes | Roles and scopes | The admin check stops checking the role, so anyone is an admin |
@@ -95,25 +92,34 @@ flowchart LR
     class A,B,C,D charcoal
 ```
 
-1. **Break it** — run the lab's `break_it.py`. It changes one
+1. **Break it**: run the lab's `break_it.py`. It changes one
    small piece of the portal, the way a real mistake would.
-2. **See it fail** — log in, call the endpoint, watch the
+2. **See it fail**: log in, call the endpoint, watch the
    wrong behaviour with your own eyes. Every lab README
    shows the exact commands.
-3. **Fix it** — edit the code, following the fix-it steps.
-4. **Prove it** — run the lab's `verify.py`. All checks green
+3. **Fix it**: edit the code, following the fix-it steps.
+4. **Prove it**: run the lab's `verify.py`. All checks green
    means the lab is done. The verify scripts run against
    small in-memory stand-ins for Keycloak and Vault
    (`gatehouse/identity.py`, `gatehouse/vault.py`), so they
    work without Docker.
 
-Stuck? A lab's `fix_it.py` applies the fix for you — try it by
+Stuck? A lab's `fix_it.py` applies the fix for you, try it by
 hand first. To undo every lab's break at once:
 `python labs/reset-all.py`.
 
 ## The series
 
-This is one of a series of hands-on labs — see the full list in [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod).
+This is one of six labs in the Application Platform Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
+
+- [404 Not Found](https://github.com/NetworkNerd1337/404-Not-Found): APIs and backends with FastAPI (versioning, pagination, rate limits)
+- [Lost in Transit](https://github.com/NetworkNerd1337/Lost-in-Transit): message queues with RabbitMQ (dead letters, retries, durability)
+- [Cache Money](https://github.com/NetworkNerd1337/Cache-Money): caching with Redis (TTLs, stampedes, stale reads)
+- **Trust No One** (this repo): identity, auth and secrets with Keycloak and Vault
+- [Hack Yourself](https://github.com/NetworkNerd1337/Hack-Yourself): web app security, attacking and then patching a vulnerable shop
+- [Run It Again](https://github.com/NetworkNerd1337/Run-It-Again): configuration management with Ansible (idempotency, drift, roles)
+
+More series live on the [Learning Labs](https://ryanthomashuff.com/learning-labs/) page.
 
 ## The portal at a glance
 
@@ -124,7 +130,7 @@ This is one of a series of hands-on labs — see the full list in [Breaking Prod
 | Admin role | `gatehouse-admin` | Bob has it; Alice and Carol do not |
 | Web client | `gatehouse-web` | Public, browser flow |
 | Service client | `gatehouse-service` | Confidential, client credentials, scope `sync` |
-| Access token lifespan | 300s | Short on purpose — expiry is observable |
+| Access token lifespan | 300s | Short on purpose, expiry is observable |
 | Vault secret | `secret/data/gatehouse/db` | The database password the API reads |
 | Vault identity | AppRole `gatehouse-api-role` | Read-only on `secret/data/gatehouse/*` |
 
@@ -141,14 +147,14 @@ own identity.
 **Do I need Docker?**
 Yes, for the live stack: Keycloak and Vault run in
 containers. The verify scripts and the tests do not need
-it — they run against the in-memory stand-ins.
+it, they run against the in-memory stand-ins.
 
 **Do I need to know Keycloak or Vault already?**
 No. Lab 00 assumes nothing, and each lab explains the concept
 in plain language before it breaks anything. Some Python helps.
 
 **How long does a lab take?**
-About 30–45 minutes each. The capstone takes a bit longer — it
+About 30 to 45 minutes each. The capstone takes a bit longer; it
 is five bugs at once.
 
 **How much RAM do I need?**

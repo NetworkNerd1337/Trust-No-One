@@ -1,7 +1,7 @@
-# Capstone — The breach
+# Capstone: The breach
 
 Everything at once: a leaked token, an over-privileged
-service account, and a secret in git history — on the
+service account, and a secret in git history, on the
 morning of the quarterly access review.
 
 ## Goal
@@ -16,17 +16,17 @@ security engineer found three things before coffee:
 
 1. **A token in a log file.** An access token was pasted
    into a support ticket on Friday. It expired on
-   Saturday — or it should have. The portal is still
+   Saturday, or it should have. The portal is still
    accepting it.
 2. **A service account doing admin work.** The sync
    job's token was used to open the admin dashboard. The
    sync job is a machine; it has no business on an admin
-   page. And Alice's token opened the sync endpoint too —
+   page. And Alice's token opened the sync endpoint too,
    the doors are open in both directions.
 3. **A password in git history.** The database password
    is in the code, and it has been there since the first
    commit. Deleting the line will not delete it from
-   history — and nobody rotated it.
+   history, and nobody rotated it.
 
 And two more, once you start looking:
 
@@ -58,8 +58,8 @@ python capstone/break_it.py
 
 ## Fix it
 
-Work through the labs in order — Lab 02, Lab 03, Lab 04,
-Lab 05, Lab 06 — and fix each bug the way its lab
+Work through the labs in order. Lab 02, Lab 03, Lab 04,
+Lab 05, Lab 06: and fix each bug the way its lab
 teaches. The fastest way to find them is to run the
 verify script and read what fails: each failing check
 names the bug.
@@ -75,4 +75,4 @@ admin pages, Bob admitted, the rotated secret showing up,
 Alice refused the sync endpoint, the service token
 admitted, and a logout that actually kills both tokens.
 If you get stuck, `python capstone/fix_it.py` applies all
-five fixes — try it by hand first.
+five fixes, try it by hand first.

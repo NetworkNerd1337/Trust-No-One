@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Get the stack running and prove a login works and a token
 flows.
@@ -11,15 +11,15 @@ Four services, all on `127.0.0.1` only:
 | --- | --- | --- | --- |
 | `keycloak` | `quay.io/keycloak/keycloak:26.8.2` | 8080 | The identity provider |
 | `vault` | `hashicorp/vault:2.2.2` | 8200 | The secrets store |
-| `vault-init` | `hashicorp/vault:2.2.2` | — | Seeds Vault, then exits |
+| `vault-init` | `hashicorp/vault:2.2.2` | none | Seeds Vault, then exits |
 | `api` | built from `services/Dockerfile` | 8000 | The Gatehouse portal API |
 
-Keycloak is slow to start — a minute or more — so its
+Keycloak is slow to start (a minute or more) so its
 healthcheck polls the readiness endpoint with a long start
 period, and the API waits for Keycloak before it starts.
 Vault runs in dev mode: it starts fast, is already
 initialized and unsealed, and forgets everything on
-restart. Dev mode is for learning only — the seed script
+restart. Dev mode is for learning only; the seed script
 re-creates the demo secrets on every start.
 
 **The honest limit:** Keycloak plus Vault want about 2 GB
@@ -93,10 +93,10 @@ curl -s http://127.0.0.1:8000/me -H "Authorization: Bearer $TOKEN"
 Open the Keycloak admin console at
 `http://127.0.0.1:8080/admin` (admin / admin-demo) and the
 Vault UI at `http://127.0.0.1:8200/ui` (root token
-`root-demo-token`) — both are worth a look before the labs
+`root-demo-token`), both are worth a look before the labs
 start breaking things.
 
-## No Docker? No problem — mostly
+## No Docker? No problem: mostly
 
 The API also runs on its own, outside Docker:
 
@@ -108,7 +108,7 @@ With no `GATEHOUSE_IDP` / `GATEHOUSE_VAULT` set it runs on
 the in-memory stand-ins, so the endpoints work and the
 verify scripts and tests run. The live Keycloak, the live
 Vault, and the inspection in the later labs need the real
-stack — that is Lab 00's one Docker-only part.
+stack, that is Lab 00's one Docker-only part.
 
 ## Check your work
 
@@ -116,7 +116,7 @@ stack — that is Lab 00's one Docker-only part.
 python labs/00-setup/verify.py
 ```
 
-This lab has no break-it script — there is nothing to
+This lab has no break-it script; there is nothing to
 break yet.
 
-Next: [Lab 01 — First login](Lab-01-First-Login)
+Next: [Lab 01: First login](Lab-01-First-Login)
