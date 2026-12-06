@@ -1,0 +1,80 @@
+# CI: unit and config tests only — no Docker on the runner
+# for the app tests. The lab verify scripts run against the
+# in-memory stand-ins, so everything here works without a
+# Docker daemon.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v6.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest tests/ -q -p no:cacheprovider
+
+      - name: Validate YAML
+        run: |
+          pip install pyyaml
+          python3 - <<'EOF'
+          import glob
+          import sys
+          import yaml
+          bad = []
+          for path in sorted(glob.glob("**/*.yml", recursive=True) + glob.glob("**/*.yaml", recursive=True) + glob.glob(".github/**/*.yml", recursive=True)):
+              try:
+                  with open(path) as f:
+                      yaml.safe_load(f)
+              except yaml.YAMLError as exc:
+                  bad.append((path, exc))
+          if bad:
+              for path, exc in bad:
+                  print(f"{path}: {exc}")
+              sys.exit(1)
+          print("all YAML files parse")
+          EOF
+
+      - name: Validate Compose file
+        run: |
+          pip install pyyaml
+          python3 - <<'EOF'
+          import yaml
+          with open("docker-compose.yml") as f:
+              compose = yaml.safe_load(f)
+          assert "services" in compose, "no services in docker-compose.yml"
+          for name in ("keycloak", "vault", "vault-init", "api"):
+              assert name in compose["services"], f"missing service: {name}"
+          print("docker-compose.yml OK:", sorted(compose["services"]))
+          EOF
+
+      - name: Validate realm export
+        run: |
+          python3 - <<'EOF'
+          import json
+          with open("keycloak/realm-export.json") as f:
+              realm = json.load(f)
+          assert realm["realm"] == "gatehouse", realm.get("realm")
+          assert realm["users"], "no users in the realm export"
+          assert realm["clients"], "no clients in the realm export"
+          print("realm export OK:", realm["realm"], "with", len(realm["users"]), "users and", len(realm["clients"]), "clients")
+          EOF
+
+      - name: Check the portal imports
+        run: python3 -c "import gatehouse.api, gatehouse.identity, gatehouse.vault, gatehouse.tokens, gatehouse.config, gatehouse.store; print('portal imports OK')"

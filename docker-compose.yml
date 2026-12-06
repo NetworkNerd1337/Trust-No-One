@@ -1,0 +1,128 @@
+# Trust No One — one Docker Compose stack for the whole series.
+#
+# Keycloak (the identity provider) plus Vault (the secrets
+# store) plus Gatehouse (the staff portal). Every port is
+# published on 127.0.0.1 only. Nothing in this stack is
+# reachable from the rest of the network.
+#
+# Keycloak is slow to start — a minute or more — so its
+# healthcheck polls the readiness endpoint with a long
+# start period, and the API waits for Keycloak before it
+# starts. Vault runs in dev mode: it starts fast, is
+# already initialized and unsealed, and forgets everything
+# on restart. Dev mode is for learning only — the seed
+# script below re-creates the demo secrets on every start.
+#
+# Demo credentials, everywhere in this file: the Keycloak
+# bootstrap admin, the three demo users, the service
+# client secret, and the Vault root token are throwaway
+# values for a lab on a laptop. They protect nothing real.
+# Lab 04 is about exactly that distinction.
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: gatehouse-keycloak
+    hostname: keycloak
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin-demo
+      KC_HOSTNAME_STRICT: "false"
+      KC_HEALTH_ENABLED: "true"
+      JAVA_OPTS_APPEND: "-Xms256m -Xmx1024m"
+    command: ["start-dev", "--import-realm"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - gatehouse-kc-data:/opt/keycloak/data
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/gatehouse-realm.json:ro
+    healthcheck:
+      # The Keycloak image ships no curl or wget, so the
+      # check opens a TCP connection with the shell's
+      # built-in /dev/tcp and reads the readiness answer.
+      test:
+        [
+          "CMD-SHELL",
+          "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3; grep -q '\"status\": \"UP\"' <&3",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+    networks:
+      - gatehouse
+
+  vault:
+    image: hashicorp/vault:2.2.2
+    container_name: gatehouse-vault
+    hostname: vault
+    environment:
+      VAULT_ADDR: "http://127.0.0.1:8200"
+      VAULT_DISABLE_MLOCK: "true"
+    command:
+      [
+        "server",
+        "-dev",
+        "-dev-root-token-id=root-demo-token",
+        "-dev-listen-address=0.0.0.0:8200",
+      ]
+    ports:
+      - "127.0.0.1:8200:8200"
+    healthcheck:
+      test: ["CMD", "vault", "status", "-address=http://127.0.0.1:8200"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - gatehouse
+
+  vault-init:
+    image: hashicorp/vault:2.2.2
+    container_name: gatehouse-vault-init
+    hostname: vault-init
+    environment:
+      VAULT_ADDR: "http://vault:8200"
+      VAULT_TOKEN: "root-demo-token"
+      VAULT_DISABLE_MLOCK: "true"
+    volumes:
+      - ./vault/seed.sh:/vault/seed.sh:ro
+    entrypoint: ["sh", "/vault/seed.sh"]
+    depends_on:
+      vault:
+        condition: service_healthy
+    networks:
+      - gatehouse
+
+  api:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: gatehouse-api
+    hostname: api
+    command:
+      ["python", "-m", "uvicorn", "gatehouse.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      GATEHOUSE_IDP: keycloak
+      GATEHOUSE_VAULT: vault
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: gatehouse
+      VAULT_ADDR: http://vault:8200
+      VAULT_ROLE_ID: gatehouse-api-role
+      VAULT_SECRET_ID: gatehouse-api-secret-demo
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      keycloak:
+        condition: service_healthy
+      vault-init:
+        condition: service_completed_successfully
+    networks:
+      - gatehouse
+
+volumes:
+  gatehouse-kc-data:
+    name: gatehouse-kc-data
+
+networks:
+  gatehouse:
+    name: gatehouse

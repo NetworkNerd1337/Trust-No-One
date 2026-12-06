@@ -1,0 +1,7 @@
+fastapi==0.165.2
+uvicorn==0.55.0
+requests==2.34.2
+python-multipart==0.0.34
+PyJWT==2.15.1
+cryptography==51.0.1
+hvac==2.4.0
