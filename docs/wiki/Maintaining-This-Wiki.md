@@ -5,7 +5,7 @@ How this wiki is published, and how to change it.
 ## Where the pages live
 
 The wiki pages are Markdown files in `docs/wiki/` in the
-repo. They are not edited on GitHub directly; the repo
+repo. They are not edited on GitHub directly. The repo
 is the source of truth, and the wiki is a published copy.
 
 ## How publishing works
@@ -46,7 +46,7 @@ add a page, add it to the sidebar too.
 `tests/test_docs.py` checks the wiki on every CI run:
 
 - 19 pages, no more, no fewer.
-- The Next chain is closed; every page's Next target
+- The Next chain is closed. Every page's Next target
   exists, and following the chain from Home visits every
   page exactly once before returning to Home.
 - Every lab folder on disk appears in the README table.

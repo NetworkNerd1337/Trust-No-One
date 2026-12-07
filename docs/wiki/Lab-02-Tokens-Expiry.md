@@ -15,7 +15,7 @@ the expiry.
 Access tokens in this stack live 300 seconds. That is
 deliberate: short enough that expiry is something you
 watch happen, long enough to do a lab step. The refresh
-token is what keeps you logged in past that; it trades
+token is what keeps you logged in past that. It trades
 for a new access token, and using it invalidates the old
 one. That rotation is what makes a stolen refresh token
 work exactly once.

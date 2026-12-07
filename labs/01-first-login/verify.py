@@ -92,7 +92,7 @@ def main() -> int:
         json={"code": code, "state": "reuse-state", "redirect_uri": redirect},
     )
     # Re-issue the state so the second callback gets past the
-    # state check and reaches the code exchange, the code
+    # state check and reaches the code exchange. The code
     # itself must be what fails.
     client.get(
         "/auth/login-url",

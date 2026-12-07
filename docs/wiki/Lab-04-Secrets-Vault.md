@@ -16,12 +16,12 @@ code.
 
 Vault is the other side of that deal. The secret lives in
 one place, behind a policy, and the app asks for it at
-startup with its own identity; an AppRole role id plus a
+startup with its own identity. An AppRole role id plus a
 secret id, a machine's username and password. The token
 Vault hands back is bound to a policy: read-only on the
 gatehouse secrets, nothing else.
 
-A secret's value is not the secret; the access to it is.
+A secret's value is not the secret. The access to it is.
 And rotation is the fix for a leak, not deletion.
 
 ## Break it
@@ -40,7 +40,7 @@ vault kv put secret/gatehouse/db password="db-rotated-password" host="gatehouse-
 docker compose restart api
 ```
 
-It still answers the old password; the one in the code.
+It still answers the old password. The one in the code.
 Vault has the new one, and the portal never asked.
 
 ## Fix it

@@ -52,7 +52,7 @@ def _require_service(request: Request) -> dict:
 ```
 
 The rule: **a machine endpoint checks that the caller is
-a machine, and that it carries the scope; not just that
+a machine, and that it carries the scope, not just that
 it is logged in.** Get a service token with the client
 credentials grant and try again: 200; the machine gets
 through, and only the machine.

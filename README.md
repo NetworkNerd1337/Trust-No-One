@@ -13,7 +13,7 @@ The reference app is **Gatehouse**: a small internal staff
 portal. Employees log in through Keycloak, the API checks
 roles and scopes, and the app's secrets live in Vault.
 Docker Compose, pure Python, runs on any laptop with
-about 2 GB of free RAM; this is the heaviest stack of
+about 2 GB of free RAM. This is the heaviest stack of
 the series, and Lab 00 says so plainly. Each lab breaks
 one thing about how identity works (the login, the
 expiry, the role, the secret, the service account, the
@@ -147,7 +147,7 @@ own identity.
 **Do I need Docker?**
 Yes, for the live stack: Keycloak and Vault run in
 containers. The verify scripts and the tests do not need
-it, they run against the in-memory stand-ins.
+it. They run against the in-memory stand-ins.
 
 **Do I need to know Keycloak or Vault already?**
 No. Lab 00 assumes nothing, and each lab explains the concept

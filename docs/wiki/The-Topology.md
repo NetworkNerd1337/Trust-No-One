@@ -56,7 +56,7 @@ API can log in without a human.
 
 The portal's directory is seeded from `data/seed.json`:
 six employees and three announcements. It is read at
-startup and held in memory; this is a lab, not a
+startup and held in memory. This is a lab, not a
 database.
 
 Next: [Troubleshooting](Troubleshooting)

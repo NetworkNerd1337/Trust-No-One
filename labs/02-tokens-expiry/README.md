@@ -24,7 +24,7 @@ four things:
 3. **The audience.** The token was issued for *this*
    client. Keycloak's `aud` claim depends on audience
    mappers, so the portal trusts the authorized party
-   (`azp`) instead, it always names the client that asked
+   (`azp`) instead. It always names the client that asked
    for the token.
 4. **The expiry.** The `exp` claim is a moment in time.
    Past it, the token is dead, however valid everything
@@ -33,7 +33,7 @@ four things:
 Access tokens in this stack live 300 seconds. That is
 deliberate: short enough that expiry is something you
 watch happen, long enough to do a lab step. The refresh
-token is what keeps you logged in past that; it trades
+token is what keeps you logged in past that. It trades
 for a new access token, and using it invalidates the old
 one. That rotation is what makes a stolen refresh token
 work exactly once.

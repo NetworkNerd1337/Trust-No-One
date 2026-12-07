@@ -29,7 +29,7 @@ about the one that is easy to forget:
    tracks sessions; ending one kills every refresh token
    that session issued. That is the back-channel logout.
 3. **Refuse the access token anyway.** Keycloak cannot
-   revoke an individual access token; there is no such
+   revoke an individual access token. There is no such
    operation. So the API keeps its own revocation list:
    the `jti` of every access token handed back at logout
    goes on it, and `_require_auth` checks the list on
@@ -77,7 +77,7 @@ curl -s http://127.0.0.1:8000/me -H "Authorization: Bearer $TOKEN"
 
 It answers 200, with Alice's name, after she logged out.
 And the refresh token still trades for a new access token
-too. The logout changed nothing; the session is still
+too. The logout changed nothing. The session is still
 alive at Keycloak, and the API never wrote the token's id
 on its list. A token copied before logout works until it
 expires, and the refresh token works until the session

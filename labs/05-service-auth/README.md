@@ -22,7 +22,7 @@ That difference is the whole check. `/internal/sync` is a
 machine-only endpoint: the directory sync job calls it,
 and no person should. The portal checks two things:
 
-1. **Is this a service token?** `sub` equals `azp`; the
+1. **Is this a service token?** `sub` equals `azp`. The
    token was issued to a client for itself, not to a
    person through a client.
 2. **Does it carry the scope?** The `sync` scope, and
@@ -88,7 +88,7 @@ def _require_service(request: Request) -> dict:
 ```
 
 The rule: **a machine endpoint checks that the caller is
-a machine, and that it carries the scope; not just that
+a machine, and that it carries the scope, not just that
 it is logged in.** Restart the API and try as Alice
 again: 403. Get a service token and try:
 

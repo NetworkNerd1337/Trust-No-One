@@ -13,7 +13,7 @@ does not have it. Bob does.
 
 Keycloak carries the roles inside the access token, in
 `realm_access.roles`. The portal reads them on every
-request to an admin page; it does not ask Keycloak again,
+request to an admin page. It does not ask Keycloak again,
 and it does not trust a role the token does not carry.
 
 Roles and scopes answer different questions: a role says

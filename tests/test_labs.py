@@ -51,7 +51,7 @@ def copy_tree(tmp_path: Path, *names: str) -> Path:
 def test_lab_drill(tmp_path, lab):
     dest = copy_tree(tmp_path, "gatehouse", "data", "labs")
     # Lab 00's verify also reads the Compose file, and Lab 04's
-    # verify reads the app code, the drills copy it too.
+    # verify reads the app code. The drills copy it too.
     shutil.copy(ROOT / "docker-compose.yml", dest / "docker-compose.yml")
     verify = dest / "labs" / lab / "verify.py"
     break_it = dest / "labs" / lab / "break_it.py"

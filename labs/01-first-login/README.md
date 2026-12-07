@@ -63,7 +63,7 @@ curl -s "http://127.0.0.1:8000/auth/login-url?redirect_uri=http://127.0.0.1:8000
 ```
 
 Open the URL it returns, log in, and Keycloak sends you
-back to `/auth/callback?code=...&state=real-state`, the
+back to `/auth/callback?code=...&state=real-state`. The
 portal swaps the code and shows you Alice's tokens. Now
 do it again, but change the state in the URL to
 `forged-state` before you open it. The callback still

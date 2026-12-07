@@ -19,13 +19,13 @@ healthcheck polls the readiness endpoint with a long start
 period, and the API waits for Keycloak before it starts.
 Vault runs in dev mode: it starts fast, is already
 initialized and unsealed, and forgets everything on
-restart. Dev mode is for learning only; the seed script
+restart. Dev mode is for learning only: the seed script
 re-creates the demo secrets on every start.
 
 **The honest limit:** Keycloak plus Vault want about 2 GB
 of free RAM on the laptop. This is the heaviest stack of
 the series. If the laptop cannot spare it, the verify
-scripts and the tests still run; they use the in-memory
+scripts and the tests still run. They use the in-memory
 stand-ins, no Docker needed.
 
 ## The demo accounts
@@ -87,7 +87,7 @@ done
 ```
 
 Then log in as Alice and prove a token flows. The password
-grant is a lab shortcut; the browser flow is Lab 01: but
+grant is a lab shortcut. The browser flow is Lab 01, but
 it shows the moving parts:
 
 ```bash
@@ -124,5 +124,5 @@ stack, that is Lab 00's one Docker-only part.
 python labs/00-setup/verify.py
 ```
 
-This lab has no break-it script; there is nothing to
+This lab has no break-it script. There is nothing to
 break yet.

@@ -1,7 +1,7 @@
 # Reading Order
 
 The labs are written to be done in the order they are
-listed, each one builds on the concept the previous one
+listed. Each one builds on the concept the previous one
 taught. But the series is not a ladder: if you already
 know how the login flow works, start at Lab 02. If you
 only care about secrets, start at Lab 04. Each lab

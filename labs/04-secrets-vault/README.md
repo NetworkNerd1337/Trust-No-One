@@ -21,7 +21,7 @@ code.
 
 Vault is the other side of that deal. The secret lives in
 one place, behind a policy, and the app asks for it at
-startup with its own identity; an AppRole role id plus a
+startup with its own identity. An AppRole role id plus a
 secret id, a machine's username and password. The token
 Vault hands back is bound to a policy: read-only on the
 gatehouse secrets, nothing else. The app never sees the
@@ -70,7 +70,7 @@ TOKEN=$(curl -s -X POST http://127.0.0.1:8080/realms/gatehouse/protocol/openid-c
 curl -s http://127.0.0.1:8000/admin/secrets -H "Authorization: Bearer $TOKEN"
 ```
 
-It still answers the old password; the one in the code.
+It still answers the old password. The one in the code.
 Vault has the new one, and the portal never asked. The
 rotation changed nothing, because the app does not read
 from Vault at all. That is what "the secret is in the

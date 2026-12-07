@@ -59,7 +59,7 @@ Logging in, in the order it happens:
 | `gatehouse-web` | public | authorization code, password, refresh | `sub` is the user, `azp` is the client |
 | `gatehouse-service` | confidential | client credentials | `sub` and `azp` are the client, scope `sync` |
 
-A service token has no human behind it; that is how the
+A service token has no human behind it. That is how the
 API tells a machine from a person.
 
 ## The stand-ins

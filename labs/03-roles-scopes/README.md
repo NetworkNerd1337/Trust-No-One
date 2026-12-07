@@ -18,7 +18,7 @@ does not have it. Bob does.
 
 Keycloak carries the roles inside the access token, in
 `realm_access.roles`. The portal reads them on every
-request to an admin page; it does not ask Keycloak again,
+request to an admin page. It does not ask Keycloak again,
 and it does not trust a role the token does not carry.
 
 Roles and scopes answer different questions:
@@ -85,7 +85,7 @@ def _require_admin(request: Request) -> dict:
 The rule: **authentication is not authorization, check
 the role on every privileged route, every time.** Restart
 the API and ask as Alice again: 403. Log in as Bob and
-ask: 200. The same token, the same endpoint; the role is
+ask: 200. The same token, the same endpoint. The role is
 the difference.
 
 ## Check your work

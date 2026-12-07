@@ -19,7 +19,7 @@ So a real logout has to do three things:
    tracks sessions; ending one kills every refresh token
    that session issued. That is the back-channel logout.
 3. **Refuse the access token anyway.** Keycloak cannot
-   revoke an individual access token; there is no such
+   revoke an individual access token. There is no such
    operation. So the API keeps its own revocation list:
    the `jti` of every access token handed back at logout
    goes on it, and `_require_auth` checks the list on
@@ -34,7 +34,7 @@ python labs/06-sessions-logout/break_it.py
 ```
 
 The logout stops revoking anything. Log in as Alice,
-keep the tokens, and log out; then use the old token:
+keep the tokens, and log out, then use the old token:
 it answers 200, with Alice's name, after she logged out.
 And the refresh token still trades for a new access token
 too.

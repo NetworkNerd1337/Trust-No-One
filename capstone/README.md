@@ -59,7 +59,7 @@ python capstone/break_it.py
 ## Fix it
 
 Work through the labs in order. Lab 02, Lab 03, Lab 04,
-Lab 05, Lab 06: and fix each bug the way its lab
+Lab 05, Lab 06, and fix each bug the way its lab
 teaches. The fastest way to find them is to run the
 verify script and read what fails: each failing check
 names the bug.

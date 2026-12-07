@@ -38,7 +38,7 @@ python labs/01-first-login/break_it.py
 ```
 
 The callback stops checking the state. Get a login URL,
-open it, log in as Alice; then do it again, but change
+open it, log in as Alice, then do it again, but change
 the state in the URL to `forged-state` before you open it.
 The callback still succeeds: the portal never checked
 whether the login was one it started.

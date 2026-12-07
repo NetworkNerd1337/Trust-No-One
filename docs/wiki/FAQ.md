@@ -4,7 +4,7 @@
 
 Yes, for the live stack: Keycloak and Vault run in
 containers. The verify scripts and the tests do not need
-it, they run against the in-memory stand-ins in
+it. They run against the in-memory stand-ins in
 `gatehouse/identity.py` and `gatehouse/vault.py`.
 
 ## Do I need to know Keycloak or Vault already?
@@ -17,7 +17,7 @@ FastAPI app.
 ## How long does a lab take?
 
 About 30 to 45 minutes each. The capstone takes a bit
-longer, it is five bugs at once.
+longer; it is five bugs at once.
 
 ## How much RAM do I need?
 
